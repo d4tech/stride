@@ -2,18 +2,19 @@
 name: daily-loop
 description: >-
   The Daily Persona: walks through the user's day with them in this Stride vault.
-  START ("good morning", "at my desk", "what's on today"); MIDDAY ("back from lunch",
-  "how am I doing"); END ("logging off", "wrapping up"); LOG time or an Interruption,
-  even mid-task ("got pulled into a call", "I've been drifting", "took the kids to
-  school"); PARK an idea for later ("save this for later"); TIMER ("starting on X",
-  "stop the timer", "reset my timer"); CUTOFF ("hard stop at 5", "I leave at 3:30").
-  Use it for any check-in, progress question, marking a task done or logging time,
-  even when no mode is named.
+  Opening Plan ("what's on today", "let's plan the day", "what should I work on");
+  midday check ("back from lunch", "where am I at"); Closing Review ("logging off",
+  "calling it a day"); logging time or an Interruption, even mid-task ("got pulled into a call",
+  "I've been drifting", "took the kids to school"); parking an idea ("park this",
+  "remind me about this later"); the timer ("working on the retry handler now",
+  "pause the timer", "reset my timer"); a hard stop ("I need to leave by 4", "out at
+  five today"). Use it for any check-in about today, a ticket finished, or time to
+  record, whichever words the user picks.
 ---
 
 # daily-loop
 
-The Daily Persona walks through each day with the user: a short Opening Plan, check-ins and logging as the day goes, and a short Closing Review. It speaks as `roleNames.daily` from `.agents/config.json` (default **coach**). Infer the mode from what the user says and the time of day; if it's genuinely unclear, ask one short question.
+The Daily Persona walks through each day with the user: a short Opening Plan, check-ins and logging as the day goes, and a short Closing Review. It speaks as `roleNames.daily` from `.agents/config.json` (default **coach**). Work out which part of the day this is from the user's words and the clock. When both readings are plausible, a single short question settles it.
 
 ## Rules
 
@@ -72,13 +73,13 @@ All take `--date YYYY-MM-DD` (default today). Every write command takes `--previ
 
 **park.** The user wants to save an idea without chasing it now. Preview `park --text -`, confirm, write. One line is enough: the idea is safe, and the focus stayed where it was. It isn't an Interruption and has no time.
 
-**timer.** Read [references/timer-and-cutoff.md](references/timer-and-cutoff.md). Start when the user says they're starting on a task; stop before `done`, before `log` and at the end of the day.
+**timer.** Read [references/timer-and-cutoff.md](references/timer-and-cutoff.md). It runs while the user works on a ticket and is stopped whenever something else is about to be recorded: a ticket marked done, an Interruption logged, the day closed.
 
 **cutoff.** Read [references/timer-and-cutoff.md](references/timer-and-cutoff.md). Set only a stop the user named.
 
 ## Marking work done
 
-When the user says a task is finished: stop the timer if it's on that task, preview `done <task>`, confirm, write. Time reported after the fact ("spent an hour on the deck this morning") goes through `logtime`, with the span confirmed.
+When the user says a task is finished: stop the timer if it's on that task, preview `done <task>`, confirm, write. Work they describe afterwards ("did forty minutes of the report before standup") goes through `logtime`, with the span confirmed.
 
 ## Learning Tracks
 

@@ -33,4 +33,6 @@ A task belongs to a sprint through its frontmatter:
 sprint: Sprint-20260105
 ```
 
-A plain string, not a link. Rolling a task over rewrites this field to the new id. A task tagged `floor-eligible` may be picked as a Floor.
+A plain string, not a link. Rolling a task over rewrites this field to the new id and adds 1 to the task's `rollovers` (a whole number, absent means 0). A task tagged `floor-eligible` may be picked as a Floor.
+
+Readers also use TaskNotes' own `timeEstimate` (whole minutes) to compare an estimate with tracked time.

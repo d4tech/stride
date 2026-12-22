@@ -253,6 +253,16 @@ export function categoryLabel(config: Config, key: string): string {
  * so unknown keys survive. Refuses a file from a newer schema.
  */
 export function writeConfig(root: string, patch: Record<string, unknown>): void {
+  const merged = mergedPatch(root, patch);
+  writeTextAtomic(inVault(root, CONFIG_PATH), JSON.stringify(merged, null, 2) + "\n");
+}
+
+/** Validate a change exactly as writeConfig would, and return the resulting config. Writes nothing. */
+export function checkConfigPatch(root: string, patch: Record<string, unknown>): Config {
+  return interpret(root, mergedPatch(root, patch)).config;
+}
+
+function mergedPatch(root: string, patch: Record<string, unknown>): Obj {
   const loaded = loadConfig(root);
   if (!loaded.writable) {
     throw new StrideError(
@@ -268,7 +278,7 @@ export function writeConfig(root: string, patch: Record<string, unknown>): void 
   if (check.warnings.length > 0) {
     throw new StrideError("config_invalid_change", `That change would make ${CONFIG_PATH} invalid: ${check.warnings.join(" ")}`, "Nothing was written. Adjust the change and try again.");
   }
-  writeTextAtomic(inVault(root, CONFIG_PATH), JSON.stringify(merged, null, 2) + "\n");
+  return merged;
 }
 
 /** Objects merge key by key; arrays and scalars replace. */

@@ -17,7 +17,7 @@ The user rarely says "timer". Read it from what they're doing:
 - **stop**: before `done`, before logging an Interruption, and at the end of the day. If nothing is running, that's fine.
 - **status**: at midday, or when asked.
 
-If a session is already running or paused, `start` refuses (`timer_already_active`). Ask whether to stop it first, or use `reset`.
+`start` won't replace an existing session, paused or not (`timer_already_active`). Ask whether to stop it first, or use `reset`.
 
 ### When it fails
 
@@ -32,7 +32,7 @@ Never ask the user for the token, and never read, print or repeat it.
 
 ## Hard stop (cutoff)
 
-When the user names a hard stop ("I leave at 3:30", "hard stop at 5"), record it. Cadence shows the time left until it.
+A time the user has to finish by ("I need to leave by 4", "out at five today") becomes today's cutoff. Cadence counts down to it.
 
 ```
 daily.ts cutoff 15:30 [--label "pickup"]
