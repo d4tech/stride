@@ -5,6 +5,8 @@ A contract is the written format of a file that two separately updated programs 
 | Contract | File it governs | Written by | Read by |
 |---|---|---|---|
 | [Config](config.md) | `.agents/config.json` | the agent (on confirmation), Cadence's settings screen | every skill, Cadence |
+| [Journal](journal.md) | `Journal/YYYY-MM-DD.md`: Plan, Closing Review, parked ideas, Floor keys | `daily-loop` | `daily-loop`, `weekly-review` |
+| [Priorities](priorities.md) | `Priorities.md` | `introspection` (on confirmation), the user | every skill |
 | [Time log](time-log.md) | the `## Time log` section of `Journal/YYYY-MM-DD.md` | `daily-loop` | `daily-loop`, `weekly-review`, Cadence |
 | [Epic](epic.md) | notes tagged `epic` in `Projects/` | `weekly-review`, `sprint`, the user | `daily-loop`, `weekly-review`, `sprint`, Cadence |
 | [Sprint Plan](sprint-plan.md) | `TaskNotes/Sprints/<prefix>-yyyymmdd Plan.md` and task `sprint:` fields | `sprint` | `daily-loop`, `weekly-review`, Cadence |

@@ -14,13 +14,15 @@
 sprint: Sprint-20260105
 start: 2026-01-05
 end: 2026-01-11
+floor: journal                # optional: journal (the default) or a task wikilink, e.g. "[[Read a chapter]]"
 tags:
   - sprint-plan
 ```
 
 - Headings readers may rely on:
   - `## Weekly Outcomes`: a numbered list of up to three ranked outcomes for the sprint.
-  - `## Floor`: one line naming the Floor (the bare-minimum task that keeps a habit alive).
+  - `## Floor`: one line naming the Floor (the bare-minimum task that keeps a habit alive), in words.
+- The `floor` key says what the Floor is for readers: `journal` (open and close the day's journal; met when the day's Plan and Closing Review both have a priority line, see [Journal](journal.md)) or a wikilink to a task. Missing means `journal`. A new user's first sprints use the journal Floor until a Weekly Review proposes graduating it and the user confirms.
   - `## Board`: free-form (an embedded TaskNotes view or a list). Not parsed.
 
 ## Task membership

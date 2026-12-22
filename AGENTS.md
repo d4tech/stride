@@ -29,9 +29,9 @@ Before the first script runs, check `node --version` is 22.18 or newer, and offe
 
 | Path | What it is | Owner |
 |---|---|---|
-| `Priorities.md` | The Priorities Profile: Your season, priorities, what lifts and drains the user | user |
+| `Priorities.md` | The Priorities Profile: Your season, priorities, what lifts and drains the user ([contract](docs/contracts/priorities.md)) | user |
 | `.agents/config.json` | Role Names, categories, tiers, goals, sprint settings, folders ([contract](docs/contracts/config.md)) | user |
-| `Journal/YYYY-MM-DD.md` | Daily note: Plan, Time log, Closing Review, Notes ([Time log contract](docs/contracts/time-log.md)) | user |
+| `Journal/YYYY-MM-DD.md` | Daily note: Plan, Time log, Closing Review, Notes ([journal](docs/contracts/journal.md) and [Time log](docs/contracts/time-log.md) contracts) | user |
 | `TaskNotes/Tasks/` | Tickets (tag `task`) | user |
 | `TaskNotes/Sprints/` | Sprint Plan and Review notes ([contract](docs/contracts/sprint-plan.md)) | user |
 | `Projects/` | Epics (tag `epic`, with a `tier:`) ([contract](docs/contracts/epic.md)) | user |

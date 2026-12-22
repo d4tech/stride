@@ -55,3 +55,5 @@ A line is matched after trailing whitespace is removed. Leading whitespace is no
 | `cutoff` | `daily-loop` (cutoff mode), Cadence | Today's hard stop, `"HH:MM"`. Absent means none. |
 | `cutoffSet` | same | When the cutoff was set, `"HH:MM"`. |
 | `cutoffLabel` | same | Optional reason, e.g. "daycare pickup". |
+
+The Floor keys (`floorMet`, `floorNote`) are in the [Journal contract](journal.md).

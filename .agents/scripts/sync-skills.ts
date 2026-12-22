@@ -9,6 +9,8 @@
 // - A folder already in .claude/skills/ that this script didn't generate is never overwritten.
 // - Generated SKILL.md files get a do-not-edit comment right after their frontmatter.
 // - Generated folders whose source is gone are removed.
+// - A skill's top-level scripts/ folder is not mirrored: scripts always run from
+//   .agents/skills/<skill>/scripts/, so the mirror holds SKILL.md and references only.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -34,10 +36,11 @@ function skillsIn(dir: string, label: string): Skill[] {
     .map((d) => ({ name: d.name, from: join(dir, d.name), label }));
 }
 
-function filesUnder(dir: string): string[] {
+function filesUnder(dir: string, skipScripts = false): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === ".DS_Store" || entry.name === "node_modules") continue;
+    if (skipScripts && entry.name === "scripts" && entry.isDirectory()) continue;
     const p = join(dir, entry.name);
     if (entry.isDirectory()) out.push(...filesUnder(p));
     else if (entry.isFile()) out.push(p);
@@ -81,7 +84,7 @@ if (blocked.length) {
 // 3. Work out the expected mirror.
 const expected = new Map<string, Buffer>(); // absolute target path -> bytes
 for (const s of all) {
-  for (const file of filesUnder(s.from)) {
+  for (const file of filesUnder(s.from, true)) {
     const rel = relative(s.from, file);
     const raw = readFileSync(file);
     const body = rel === "SKILL.md" ? Buffer.from(withHeader(raw.toString("utf8"), s.label, s.name), "utf8") : raw;
@@ -114,6 +117,16 @@ if (checkOnly) {
 
 for (const dir of stale) rmSync(dir, { recursive: true, force: true });
 for (const f of extraFiles) rmSync(f, { force: true });
+// Remove folders the extra files leave empty (e.g. an old mirrored scripts/).
+function pruneEmpty(dir: string): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const sub = join(dir, entry.name);
+    pruneEmpty(sub);
+    if (readdirSync(sub).length === 0) rmSync(sub, { recursive: true, force: true });
+  }
+}
+for (const s of all) if (existsSync(join(target, s.name))) pruneEmpty(join(target, s.name));
 for (const [p, body] of changed) {
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, body);

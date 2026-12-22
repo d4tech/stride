@@ -9,7 +9,7 @@
   "scripts": {
     "sync-skills": "node scripts/sync-skills.ts",
     "check": "node scripts/check-node.ts",
-    "test": "node --test 'scripts/tests/*.test.ts'"
+    "test": "node --test 'scripts/tests/*.test.ts' 'skills/*/scripts/*.test.ts'"
   },
   "dependencies": {
     "yaml": "^2.6.0"
