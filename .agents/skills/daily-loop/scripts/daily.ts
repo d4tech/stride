@@ -42,7 +42,7 @@ import {
   sectionLines,
   setSection,
 } from "../../../scripts/lib/journal.ts";
-import { currentSprint, planPath, sprintEnd, sprintStart } from "../../../scripts/lib/sprint.ts";
+import { currentSprint, planPath, sprintEndOf, sprintStart } from "../../../scripts/lib/sprint.ts";
 import { TaskNotesClient, type TimerState } from "../../../scripts/lib/tasknotes-api.ts";
 import { addTimeEntry, findTask, isDone, listEpics, listTasks, taskTier, wikilinkTarget, type Task } from "../../../scripts/lib/tasks.ts";
 import { addDays, daysBetween, hhmmToMinutes, localDate, localHHMM, parseLocalDate } from "../../../scripts/lib/time.ts";
@@ -181,7 +181,7 @@ function sprintInfo() {
   const id = currentSprint(root, config, day);
   if (!id) return null;
   const start = sprintStart(config, id)!;
-  const end = sprintEnd(config, start);
+  const end = sprintEndOf(root, config, id);
   const note = readNote(planPath(root, config, id));
   const text = readText(planPath(root, config, id)) ?? "";
   const outcomes = sectionLines(text, "Weekly Outcomes")

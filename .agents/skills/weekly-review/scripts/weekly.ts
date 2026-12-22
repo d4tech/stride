@@ -18,7 +18,7 @@ import { categoryLabel, checkConfigPatch, isTierKey, loadConfig, roleOf, TIER_KE
 import { runMain, StrideError } from "../../../scripts/lib/errors.ts";
 import { parseNote, readNote, serializeNote, setFields, updateNoteFields } from "../../../scripts/lib/frontmatter.ts";
 import { dayTotals, journalPath, parseClosingReview, parsePlan, sectionLines } from "../../../scripts/lib/journal.ts";
-import { currentSprint, listSprints, planPath, sprintEnd, sprintStart } from "../../../scripts/lib/sprint.ts";
+import { currentSprint, listSprints, planPath, sprintEndOf, sprintStart } from "../../../scripts/lib/sprint.ts";
 import { findTask, isDone, listEpics, listTasks, wikilinkTarget, MAX_ENTRY_MINUTES, taskTier, timeEntriesOf, type Epic, type Task } from "../../../scripts/lib/tasks.ts";
 import { addDays, localDate, parseLocalDate } from "../../../scripts/lib/time.ts";
 import { inVault, readText, vaultRoot, writeTextAtomic } from "../../../scripts/lib/vault.ts";
@@ -204,7 +204,7 @@ function taskFacts(task: Task, epics: Map<string, Epic>, start: string, end: str
 function factsheet() {
   const id = resolveSprint();
   const start = sprintStart(config, id)!;
-  const end = sprintEnd(config, start);
+  const end = sprintEndOf(root, config, id);
   const until = today < end ? today : end;
   const live = today <= end;
   const tasks = listTasks(root, config);
@@ -260,7 +260,7 @@ function factsheet() {
   const earlier = listSprints(root, config).filter((s) => s < id).slice(-Math.max(0, prevN));
   const trend = earlier.map((sid) => {
     const s = sprintStart(config, sid)!;
-    const e = sprintEnd(config, s);
+    const e = sprintEndOf(root, config, sid);
     const list = tasks.filter((t) => t.sprint === sid);
     let mins = 0;
     for (const t of tasks) mins += trackedIn(t, s, e);
@@ -337,7 +337,7 @@ function writeReview() {
     throw new StrideError("bad_review", 'nextFloor must be "journal" or a task wikilink like "[[Read a chapter]]".', "");
   }
   const start = sprintStart(config, id)!;
-  const fm: Record<string, unknown> = { sprint: id, start, end: sprintEnd(config, start), reviewed: today, tags: ["sprint-review"] };
+  const fm: Record<string, unknown> = { sprint: id, start, end: sprintEndOf(root, config, id), reviewed: today, tags: ["sprint-review"] };
   if (nextFloor !== undefined) fm.nextFloor = nextFloor;
   const body = [
     `Plan: [[${id} Plan]]`,

@@ -3,6 +3,7 @@
 import { readdirSync, existsSync } from "node:fs";
 import { WEEKDAYS, type Config } from "./config.ts";
 import { addDays, localDate, parseLocalDate, weekdayOf } from "./time.ts";
+import { readNote } from "./frontmatter.ts";
 import { inVault } from "./vault.ts";
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -29,6 +30,25 @@ export function sprintStart(config: Config, id: string): string | null {
 /** The last day of a sprint that starts on `start`. */
 export function sprintEnd(config: Config, start: string): string {
   return addDays(start, 7 * config.sprint.lengthWeeks - 1);
+}
+
+/**
+ * The last day of sprint `id`: the Plan note's `end` when it has a valid one (a starter
+ * sprint is shorter than usual), otherwise the configured length from its start.
+ */
+export function sprintEndOf(root: string, config: Config, id: string): string {
+  const start = sprintStart(config, id);
+  if (start === null) throw new Error(`not a sprint id: ${id}`);
+  const end = readNote(planPath(root, config, id))?.data.end;
+  if (typeof end === "string" && /^\d{4}-\d{2}-\d{2}$/.test(end) && end >= start) {
+    try {
+      parseLocalDate(end);
+      return end;
+    } catch {
+      // fall through to the configured length
+    }
+  }
+  return sprintEnd(config, start);
 }
 
 export function planPath(root: string, config: Config, id: string): string {
@@ -60,9 +80,11 @@ export function sprintStartFor(root: string, config: Config, day: string = local
   const current = currentSprint(root, config, day);
   const len = 7 * config.sprint.lengthWeeks;
   if (current) {
-    let start = sprintStart(config, current) as string;
-    while (addDays(start, len) <= day) start = addDays(start, len);
-    return start;
+    const start = sprintStart(config, current) as string;
+    let next = addDays(sprintEndOf(root, config, current), 1);
+    if (next > day) return start;
+    while (addDays(next, len) <= day) next = addDays(next, len);
+    return next;
   }
   const want = WEEKDAYS.indexOf(config.sprint.startDay as (typeof WEEKDAYS)[number]);
   const back = (weekdayOf(day) - want + 7) % 7;

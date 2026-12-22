@@ -4,7 +4,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import { isTierKey, type Config, type TierKey } from "./config.ts";
 import { StrideError } from "./errors.ts";
-import { appendToList, readNote, serializeNote, setFields, tagsOf } from "./frontmatter.ts";
+import { appendToList, parseNote, readNote, serializeNote, setFields, tagsOf } from "./frontmatter.ts";
 import { localDate, localIso, parseTimestamp } from "./time.ts";
 import { inVault, vaultRelative, writeTextAtomic } from "./vault.ts";
 
@@ -200,4 +200,46 @@ export function addTimeEntry(task: Task, start: Date, end: Date, opts: { descrip
   const next = setFields(appendToList(note, "timeEntries", entry), { dateModified: localIso(now) });
   writeTextAtomic(task.path, serializeNote(next));
   return { ...task, data: next.data };
+}
+
+export interface NewTask {
+  title: string;
+  priority?: "low" | "normal" | "high";
+  sprint?: string | null;
+  /** Epic note names; the first sets the tier. */
+  projects?: string[];
+  due?: string | null;
+  timeEstimate?: number | null;
+  tags?: string[];
+}
+
+/** A safe filename (no extension) for a task title. Wikilinks resolve by filename. */
+export function taskFilename(title: string): string {
+  const name = title.replace(/[\\/:*?"<>|#^[\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120).trim();
+  if (name === "" || name.startsWith(".")) throw new StrideError("bad_task", `"${title}" can't be used as a task name.`, "Use a short plain title.");
+  return name;
+}
+
+/** The text of a new task note, in the AGENTS.md task format. Nothing is written here. */
+export function newTaskNote(task: NewTask, now: Date = new Date()): { filename: string; text: string } {
+  const filename = taskFilename(task.title);
+  const stamp = localIso(now);
+  const fields: Record<string, unknown> = { title: task.title.trim(), status: "open", priority: task.priority ?? "normal" };
+  if (task.sprint) fields.sprint = task.sprint;
+  if (task.projects && task.projects.length) fields.projects = task.projects.map((p) => `[[${p}]]`);
+  if (task.due) fields.due = task.due;
+  if (task.timeEstimate) fields.timeEstimate = task.timeEstimate;
+  fields.tags = ["task", ...(task.tags ?? []).filter((t) => t !== "task")];
+  fields.dateCreated = stamp;
+  fields.dateModified = stamp;
+  return { filename, text: serializeNote(setFields(parseNote(""), fields)) };
+}
+
+/** Create a task note in `folders.tasks`. Refuses to overwrite an existing note. */
+export function createTask(root: string, config: Config, task: NewTask, now: Date = new Date()): string {
+  const { filename, text } = newTaskNote(task, now);
+  const path = inVault(root, config.folders.tasks, `${filename}.md`);
+  if (existsSync(path)) throw new StrideError("task_exists", `A task called "${filename}" already exists.`, "Use the existing task, or pick another title.");
+  writeTextAtomic(path, text);
+  return path;
 }

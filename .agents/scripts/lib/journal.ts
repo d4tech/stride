@@ -106,7 +106,9 @@ function eolOf(text: string): string {
 function ensureSection(lines: string[], name: string): number {
   const at = bounds(lines, name);
   if (at) return at[0];
-  const later = SECTION_ORDER.slice(SECTION_ORDER.indexOf(name as (typeof SECTION_ORDER)[number]) + 1);
+  const idx = SECTION_ORDER.indexOf(name as (typeof SECTION_ORDER)[number]);
+  // Journal sections go in their canonical place; any other section goes at the end.
+  const later = idx === -1 ? [] : SECTION_ORDER.slice(idx + 1);
   for (const next of later) {
     const b = bounds(lines, next);
     if (b) {
