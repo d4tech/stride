@@ -11,18 +11,20 @@
     "family": 60,
     "drift": 90,
     "recovery": 120,
+    "life": 15,
     "other": 45
   },
   "totals": {
     "productive": 105,
     "wellSpent": 210,
-    "neutral": 155
+    "neutral": 170
   },
   "ignored": [
     "recovery (soon): unparseable duration, 0 minutes",
     "meeting with no duration: 0 minutes",
     "Retry handler entry without endTime",
     "Read a chapter entry over 12 hours",
+    "drift sub-bullet: indented, not a Log Entry",
     "family line under ## Notes"
   ]
 }

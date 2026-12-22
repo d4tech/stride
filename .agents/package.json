@@ -3,10 +3,13 @@
   "private": true,
   "type": "module",
   "description": "Scripts behind Stride's agent skills. Run with plain `node file.ts` (Node 22.18 or newer).",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "sync-skills": "node scripts/sync-skills.ts",
-    "check": "node scripts/check-node.ts"
+    "check": "node scripts/check-node.ts",
+    "test": "node --test 'scripts/tests/*.test.ts'"
   },
   "dependencies": {
     "yaml": "^2.6.0"

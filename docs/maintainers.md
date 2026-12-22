@@ -24,6 +24,7 @@ In v1 there is no CI: the hooks are the gates. CI (gitleaks, the skills-mirror d
 ## Before tagging a release
 
 - [ ] `cd .agents && npm run sync-skills` (and `node scripts/sync-skills.ts --check` passes).
+- [ ] `cd .agents && STRIDE_MAINTAINER=1 npm test` passes. The flag turns on the check that the shipped `.agents/config.json` still equals the defaults in code; it is off for users, whose config is theirs to change.
 - [ ] A fresh clone's first commit contains no `Introspection/`, `.obsidian/` or `Cadence/time-cache.json`.
 - [ ] The hand-run end-to-end pass on macOS with Claude Code (see the release checklist).
 - [ ] Sign-off.

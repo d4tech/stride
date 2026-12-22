@@ -27,12 +27,14 @@ Canonical regular expression (group 3 is the whole duration expression):
 
 | Form | Example | Minutes |
 |---|---|---|
-| Span `HH:MM→HH:MM` (or `-`) | `(09:00→10:00)` | end − start; if end ≤ start the span crossed midnight |
-| Hours `Nh` (a leading `~` is ignored) | `(~2h)`, `(1.5h)` | N × 60, rounded |
+| Span `HH:MM→HH:MM` (or `-`, spaces allowed around it) | `(09:00→10:00)` | end − start; if end ≤ start the span crossed midnight |
+| Hours `Nh` | `(2h)`, `(1.5h)` | N × 60, rounded |
 | Minutes `Nm` | `(45m)` | N |
-| `half-day` / `full-day` | `(half-day)` | 240 / 480 |
+| `half-day` / `full-day` (also `halfday` / `fullday`) | `(half-day)` | 240 / 480 |
 
-Anything else inside the parentheses counts as 0 minutes.
+A leading `~` ("about") is ignored on any form: `(~2h)`, `(~45m)`. Span times need two-digit hours (`09:00`, not `9:00`). Anything else inside the parentheses counts as 0 minutes.
+
+A line is matched after trailing whitespace is removed. Leading whitespace is not removed, so an indented line is a sub-bullet and is ignored.
 
 ## The section
 
