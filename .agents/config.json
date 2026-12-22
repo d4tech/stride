@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "dayStart": "07:00",
+  "roleNames": { "daily": "coach", "weekly": "manager" },
+  "candour": "candid",
+  "folders": {
+    "journal": "Journal",
+    "tasks": "TaskNotes/Tasks",
+    "sprints": "TaskNotes/Sprints",
+    "projects": "Projects",
+    "tracks": "Tracks",
+    "introspection": "Introspection"
+  },
+  "sprint": { "prefix": "Sprint", "startDay": "monday", "lengthWeeks": 1 },
+  "tiers": { "p0": "Tier 1", "p1": "Tier 2", "p2": "Tier 3", "p3": "Tier 4" },
+  "categories": [
+    { "key": "p0", "role": "productive" },
+    { "key": "p1", "role": "productive" },
+    { "key": "p2", "role": "productive" },
+    { "key": "p3", "role": "productive" },
+    { "key": "family", "label": "Family", "role": "well-spent" },
+    { "key": "health", "label": "Health", "role": "well-spent" },
+    { "key": "recovery", "label": "Recovery", "role": "well-spent" },
+    { "key": "interruption", "label": "Interruption", "role": "neutral" },
+    { "key": "drift", "label": "Drift", "role": "neutral" },
+    { "key": "avoidance", "label": "Avoidance", "role": "neutral" },
+    { "key": "meeting", "label": "Meeting", "role": "neutral" },
+    { "key": "life", "label": "Life admin", "role": "neutral" }
+  ],
+  "goals": { "dailyProductiveHours": 4, "weeklyHours": {} }
+}

@@ -1,0 +1,34 @@
+# Contract: the sprint Plan note
+
+## Sprint id
+
+`<sprint.prefix>-yyyymmdd`, where the date is the sprint's first day (a `sprint.startDay`). With the default prefix: `Sprint-20260105`.
+
+## Plan note
+
+- Path: `<folders.sprints>/<sprint id> Plan.md`, for example `TaskNotes/Sprints/Sprint-20260105 Plan.md`.
+- The **current sprint** is the Plan note whose id sorts highest among those whose date is on or before today. Days before its start date are closed; readers may cache their totals.
+- Frontmatter:
+
+```yaml
+sprint: Sprint-20260105
+start: 2026-01-05
+end: 2026-01-11
+tags:
+  - sprint-plan
+```
+
+- Headings readers may rely on:
+  - `## Weekly Outcomes`: a numbered list of up to three ranked outcomes for the sprint.
+  - `## Floor`: one line naming the Floor (the bare-minimum task that keeps a habit alive).
+  - `## Board`: free-form (an embedded TaskNotes view or a list). Not parsed.
+
+## Task membership
+
+A task belongs to a sprint through its frontmatter:
+
+```yaml
+sprint: Sprint-20260105
+```
+
+A plain string, not a link. Rolling a task over rewrites this field to the new id. A task tagged `floor-eligible` may be picked as a Floor.

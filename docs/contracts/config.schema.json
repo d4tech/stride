@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stride/config.schema.json",
+  "title": "Stride config",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "dayStart": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+    "roleNames": {
+      "type": "object",
+      "properties": { "daily": { "type": "string", "minLength": 1 }, "weekly": { "type": "string", "minLength": 1 } }
+    },
+    "candour": { "enum": ["gentle", "candid", "blunt"] },
+    "folders": {
+      "type": "object",
+      "properties": {
+        "journal": { "type": "string" }, "tasks": { "type": "string" }, "sprints": { "type": "string" },
+        "projects": { "type": "string" }, "tracks": { "type": "string" }, "introspection": { "type": "string" }
+      }
+    },
+    "sprint": {
+      "type": "object",
+      "properties": {
+        "prefix": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+        "startDay": { "enum": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] },
+        "lengthWeeks": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "tiers": {
+      "type": "object",
+      "properties": { "p0": { "type": "string" }, "p1": { "type": "string" }, "p2": { "type": "string" }, "p3": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "role"],
+        "if": { "properties": { "role": { "not": { "const": "productive" } } } },
+        "then": { "required": ["label"] },
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9-]+$", "not": { "const": "other" } },
+          "label": { "type": "string" },
+          "role": { "enum": ["productive", "well-spent", "neutral"] },
+          "colour": { "type": "string" }
+        }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "properties": {
+        "dailyProductiveHours": { "type": "number", "minimum": 0 },
+        "weeklyHours": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } }
+      }
+    }
+  }
+}

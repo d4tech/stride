@@ -1,0 +1,36 @@
+#!/bin/sh
+# Stride maintainer gate 2: private-term blocklist.
+# The term list lives OUTSIDE the repo (default ~/.config/stride/blocklist.txt, or $STRIDE_BLOCKLIST),
+# one case-insensitive literal term per line. It is never committed: committing it would leak the terms.
+# Enable with: git config core.hooksPath .githooks
+set -eu
+list="${STRIDE_BLOCKLIST:-$HOME/.config/stride/blocklist.txt}"
+if [ ! -s "$list" ]; then
+  echo "pre-push: no blocklist at $list. Push refused (create it, one private term per line)." >&2
+  exit 1
+fi
+terms=$(mktemp); trap 'rm -f "$terms"' EXIT
+grep -v -e '^[[:space:]]*$' -e '^#' "$list" > "$terms" || true
+[ -s "$terms" ] || { echo "pre-push: blocklist is empty. Push refused." >&2; exit 1; }
+
+found=0
+zero=0000000000000000000000000000000000000000
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+  # Every file in the pushed tip, every pushed commit message, and every pushed diff.
+  if git grep -I -n -i -F -f "$terms" "$local_sha" -- . >/dev/null 2>&1; then
+    echo "pre-push: a blocklisted term is in the files at $local_sha:" >&2
+    git grep -I -l -i -F -f "$terms" "$local_sha" -- . >&2 || true
+    found=1
+  fi
+  if git log --format='%H %an %ae%n%B' "$range" | grep -i -F -q -f "$terms"; then
+    echo "pre-push: a blocklisted term is in a commit message or author in $range." >&2
+    found=1
+  fi
+  if git log -p --format= "$range" | grep -i -F -q -f "$terms"; then
+    echo "pre-push: a blocklisted term is in the history being pushed ($range)." >&2
+    found=1
+  fi
+done
+[ "$found" -eq 0 ] || { echo "pre-push: push refused. Matching terms are not printed." >&2; exit 1; }

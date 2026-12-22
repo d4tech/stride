@@ -1,0 +1,18 @@
+# Obsidian and plugin state: never committed (may hold API tokens)
+.obsidian/
+.trash/
+
+# Cadence's generated time cache
+Cadence/time-cache.json
+
+# Introspection summaries are private by default; commit one only if you choose to
+Introspection/
+
+# Script dependencies
+.agents/node_modules/
+node_modules/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp

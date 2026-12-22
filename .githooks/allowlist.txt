@@ -1,0 +1,25 @@
+# Paths the public kit repo may contain (one shell glob per line, matched against each committed path).
+# Anything else is refused by the pre-commit hook. Add a line here deliberately, in its own commit.
+AGENTS.md
+CLAUDE.md
+README.md
+LICENSE
+Priorities.md
+.gitignore
+.githooks/*
+.github/ISSUE_TEMPLATE/*
+.agents/config.json
+.agents/package.json
+.agents/package-lock.json
+.agents/tsconfig.json
+.agents/scripts/*
+.agents/skills/*
+.agents/local-skills/README.md
+.claude/skills/*
+docs/*
+Templates/Journal.md
+Journal/README.md
+TaskNotes/Tasks/README.md
+TaskNotes/Sprints/README.md
+Projects/README.md
+Tracks/README.md

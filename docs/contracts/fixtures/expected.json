@@ -1,0 +1,28 @@
+{
+  "note": "Fixture timestamps are UTC (+00:00); readers must bucket timeEntries by the local day of startTime. Run the fixture with TZ=UTC.",
+  "day": "2026-01-06",
+  "currentSprint": "Sprint-20260105",
+  "cutoff": "17:00",
+  "minutesByCategory": {
+    "p0": 75,
+    "p3": 30,
+    "health": 30,
+    "interruption": 20,
+    "family": 60,
+    "drift": 90,
+    "recovery": 120,
+    "other": 45
+  },
+  "totals": {
+    "productive": 105,
+    "wellSpent": 210,
+    "neutral": 155
+  },
+  "ignored": [
+    "recovery (soon): unparseable duration, 0 minutes",
+    "meeting with no duration: 0 minutes",
+    "Retry handler entry without endTime",
+    "Read a chapter entry over 12 hours",
+    "family line under ## Notes"
+  ]
+}
